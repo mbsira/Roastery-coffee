@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background-color: #E8D8C4;
+    color: #561C24;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ── MARQUEE ── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 24s linear infinite; }
+
+/* ── FADE UP (page entry) ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) both; }
+.fade-up-1 { animation: fadeUp 0.7s 0.1s cubic-bezier(0.22,1,0.36,1) both; }
+.fade-up-2 { animation: fadeUp 0.7s 0.2s cubic-bezier(0.22,1,0.36,1) both; }
+.fade-up-3 { animation: fadeUp 0.7s 0.35s cubic-bezier(0.22,1,0.36,1) both; }
+.fade-up-4 { animation: fadeUp 0.7s 0.5s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* ── SCORE BAR ── */
+@keyframes fillBar {
+  from { width: 0%; }
+  to   { width: var(--w); }
+}
+.score-fill {
+  animation: fillBar 1s 0.4s cubic-bezier(0.22,1,0.36,1) both;
+  width: var(--w);
+}
+
+/* ── IMAGE REVEAL ── */
+@keyframes imgReveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0% 0 0); }
+}
+.img-reveal { animation: imgReveal 0.9s 0.2s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* ── TOAST SLIDE ── */
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(16px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+@keyframes toastOut {
+  from { opacity: 1; transform: translateX(-50%) translateY(0); }
+  to   { opacity: 0; transform: translateX(-50%) translateY(16px); }
+}
+.toast-in  { animation: toastIn  0.4s cubic-bezier(0.22,1,0.36,1) both; }
+.toast-out { animation: toastOut 0.3s cubic-bezier(0.55,0,1,0.45) both; }
+
+/* ── HOVER LIFT ── */
+.hover-lift { transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), box-shadow 0.35s ease; }
+.hover-lift:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(86,28,36,0.12); }
+
+/* ── SMOOTH UNDERLINE ── */
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 1px;
+  background: currentColor;
+  transition: width 0.3s cubic-bezier(0.22,1,0.36,1);
+}
+.link-underline:hover::after { width: 100%; }
+
+/* ── PAGE TRANSITION ── */
+.page-enter { animation: fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* ── CINEMATIC PULSE ── */
+@keyframes pulseSlow {
+  0%, 100% { transform: scale(1.1); opacity: 0.25; }
+  50% { transform: scale(1.15); opacity: 0.35; }
+}
+.animate-pulse-slow { 
+  animation: pulseSlow 8s ease-in-out infinite; 
+}
